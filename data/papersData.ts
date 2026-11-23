@@ -6,6 +6,28 @@ export interface PaperLink {
   href: string;
 }
 
+export interface PaperAuthor {
+  name: string;
+  affiliation: string;
+}
+
+/**
+ * A paper whose PDF this site hosts gets its own page at /papers/<slug>, with the
+ * citation_* meta tags Google Scholar reads. Without it, Scholar indexes the bare PDF
+ * and guesses: upper-case author names, no date, and a random paragraph as the abstract.
+ */
+export interface PaperPage {
+  slug: string;
+  /** Must sit in public/papers/: Scholar only accepts a PDF in the same folder as the page. */
+  pdf: string;
+  /** Date of the current version, YYYY-MM-DD. */
+  versionDate: string;
+  abstract: string;
+  keywords: string[];
+  /** Exactly as on the paper's byline, in order. */
+  authors: PaperAuthor[];
+}
+
 export interface Paper {
   id: string;
   title: string;
@@ -17,23 +39,65 @@ export interface Paper {
   note?: string;
   links: PaperLink[];
   bibtex?: string;
+  page?: PaperPage;
 }
+
+export const statusLabel: Record<PaperStatus, string> = {
+  published: "Published",
+  "under-review": "Under review",
+  "in-preparation": "In preparation",
+};
+
+const ncsu = "North Carolina State University";
+
+const exlaimAuthors: PaperAuthor[] = [
+  { name: "Benyamin Tabarsi", affiliation: ncsu },
+  { name: "Sam Gilson", affiliation: ncsu },
+  { name: "Mohamed Faaz Mohamed Iqbal", affiliation: "University of Pittsburgh" },
+  { name: "Susanna Quayle", affiliation: ncsu },
+  { name: "Joey Nicole Ackerman-Lowery", affiliation: "Fayetteville Technical Community College" },
+  { name: "Aditya Basarkar", affiliation: ncsu },
+  { name: "Daniel Briceno", affiliation: ncsu },
+  { name: "Matheus Marques", affiliation: "The College of New Jersey" },
+  { name: "Lokesh Sharma", affiliation: "UC Irvine" },
+  { name: "Xiaoyi Tian", affiliation: "Kennesaw State University" },
+  { name: "Joey Huang", affiliation: ncsu },
+  { name: "Dongkuan Xu", affiliation: ncsu },
+  { name: "Tiffany Barnes", affiliation: ncsu },
+];
 
 export const papers: Paper[] = [
   {
     id: "tabarsi2026codesigning",
     title:
       "Teachers and Developers Building Together: The ExLAIM Six-Week Co-Design Program for Developing AI-Supported Classroom Tools",
-    authors:
-      "Benyamin Tabarsi, Sam Gilson, Faaz Mohamed, Susanna Quayle, Nicole Ackerman-Lowery, Aditya Basarkar, Daniel Briceno, Matheus Marques, Lokesh Sharma, Xiaoyi Tian, Joey Huang, Dongkuan Xu, Tiffany Barnes",
+    authors: exlaimAuthors.map((a) => a.name).join(", "),
     venue: "", // left blank on purpose: the paper is in double-blind review
     year: 2026,
     status: "under-review",
     note: "How nine K–12 teachers and five undergraduate developers carried classroom concerns into five working tools on MerryQuery.",
     links: [
+      { label: "Abstract", href: "/papers/exlaim-co-design" },
       { label: "Preprint PDF", href: "/papers/Tabarsi_ExLAIM_Preprint.pdf" },
       { label: "About ExLAIM", href: "/exlaim" },
     ],
+    page: {
+      slug: "exlaim-co-design",
+      pdf: "/papers/Tabarsi_ExLAIM_Preprint.pdf",
+      versionDate: "2026-10-09",
+      authors: exlaimAuthors,
+      abstract:
+        "Generative AI offers new ways to support teaching and build software. However, faster software development does not determine what is worth building for classrooms. We present ExLAIM, a six-week program bringing nine K–12 teachers and five undergraduate developers together to co-design AI-supported tools within an existing educational platform. Following two weeks of developer preparation, teams spent four weeks building, testing, and revising five tools. Drawing on program records, developer interviews, and teachers’ School AI Plans, we examine how classroom concerns shaped implementation. Teacher feedback informed decisions about course materials, information sharing, and review of generated content. Developers described AI assistance with interpreting requests and writing code alongside challenges with debugging and time to act on feedback. Teachers connected plans for school use to curricular needs, reliable software, institutional approval, and continuing support. These experiences inform practical guidance for sustaining teacher–developer collaboration as classroom ideas become working tools.",
+      keywords: [
+        "Co-design",
+        "Teacher–developer collaboration",
+        "K–12 education",
+        "Generative AI",
+        "AI-supported educational tools",
+        "Undergraduate developers",
+        "AI-assisted software development",
+      ],
+    },
   },
   {
     id: "tabarsi2026merryquery",

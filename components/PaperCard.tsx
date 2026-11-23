@@ -4,13 +4,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { LuArrowUpRight, LuCheck, LuCopy, LuTrophy } from "react-icons/lu";
-import { Paper } from "@/data/papersData";
-
-const statusLabel: Record<Paper["status"], string> = {
-  published: "Published",
-  "under-review": "Under review",
-  "in-preparation": "In preparation",
-};
+import { Paper, statusLabel } from "@/data/papersData";
 
 const PaperCard: React.FC<{ paper: Paper }> = ({ paper }) => {
   const [showBib, setShowBib] = useState(false);
@@ -52,7 +46,15 @@ const PaperCard: React.FC<{ paper: Paper }> = ({ paper }) => {
         )}
       </div>
 
-      <h3 className="mt-3 text-pretty font-serif text-[1.45rem] font-normal leading-snug">{paper.title}</h3>
+      <h3 className="mt-3 text-pretty font-serif text-[1.45rem] font-normal leading-snug">
+        {paper.page ? (
+          <Link href={`/papers/${paper.page.slug}`} className="hover:text-wine-800">
+            {paper.title}
+          </Link>
+        ) : (
+          paper.title
+        )}
+      </h3>
       <p className="mt-2 text-sm leading-relaxed text-ink-soft">{paper.authors}</p>
       {paper.venue && <p className="mt-1 text-sm italic text-ink-muted">{paper.venue}</p>}
       {paper.note && <p className="mt-3 text-sm leading-relaxed text-ink">{paper.note}</p>}
